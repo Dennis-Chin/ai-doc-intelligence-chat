@@ -11,7 +11,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 export async function POST(req: Request) {
     const body = await req.text()
     const headersList = await headers()
-    const signature = headersList().get('Stripe-Signature') as string
+    const signature = headersList.get('Stripe-Signature') as string
 
     let event: Stripe.Event
 
