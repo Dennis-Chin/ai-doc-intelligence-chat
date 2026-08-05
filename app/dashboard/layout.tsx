@@ -21,7 +21,7 @@ export default async function DashboardLayout({
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Your existing header */}
                 <header className="bg-white shadow p-4 z-10 shrink-0 flex items-center justify-between">
-                    <UserButton afterSignOutUrl="/"  />
+                    <UserButton />
                     Doc Intel SaaS - Authenticated
                 </header>
 
