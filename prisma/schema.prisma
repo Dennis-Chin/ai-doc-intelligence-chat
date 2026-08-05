@@ -1,0 +1,61 @@
+// prisma/schema.prisma
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  // Explicitly list Supabase's default extensions so Prisma ignores them
+  extensions = [pgvector(map: "vector", schema: "extensions"), pg_stat_statements, pgcrypto, supabase_vault, uuid_ossp(map: "uuid-ossp")]
+}
+
+model User {
+  id                     String     @id @default(cuid())
+  clerkUserId            String     @unique 
+  stripeCustomerId       String?    @unique 
+  stripeSubscriptionId   String?    @unique
+  stripePriceId          String?
+  stripeCurrentPeriodEnd DateTime?
+  documents              Document[]
+  createdAt              DateTime   @default(now())
+  updatedAt              DateTime   @updatedAt
+}
+
+model Document {
+  id        String          @id @default(cuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  chunks    DocumentChunk[]
+  createdAt DateTime        @default(now())
+  messages  Message[]
+}
+
+model DocumentChunk {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  content    String   @db.Text
+  
+  // Gemini text-embedding-004 outputs 768 dimensions.
+  // Prisma doesn't natively map custom vector types yet, so we use 'Unsupported'
+  // and handle nearest-neighbor queries via raw SQL later.
+  embedding  Unsupported("vector(768)")?
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  documentId String
+  userId     String
+  role       String   // 'user' or 'assistant'
+  content    String   @db.Text
+  createdAt  DateTime @default(now())
+
+  // If you have a Document model already, you can uncomment the relation below:
+document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  
+  @@index([documentId])
+  @@index([userId])
+}
