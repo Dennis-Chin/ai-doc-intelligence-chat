@@ -45,7 +45,7 @@ export default function DashboardPage() {
         <div className="max-w-xl bg-white p-6 rounded-lg shadow-sm border border-gray-200">
             <h2 className="text-xl font-semibold mb-4">Upload Document</h2>
             <p className="text-xs text-gray-500 mt-3 text-center">
-                Max file size: 4.5MB. Note: This tool currently reads standard PDF text and does not process scanned images or OCR.
+                Max file size: 4.5MB.
             </p>
             <div className="flex flex-col gap-4">
                 <input
@@ -62,7 +62,9 @@ export default function DashboardPage() {
                 >
                     Process PDF
                 </button>
-
+                <p className="text-xs text-gray-500 mt-3 text-center">
+                    Note: This tool currently reads standard PDF text and does not process scanned images or OCR.
+                </p>
                 <div className="mt-4 p-3 bg-gray-100 rounded text-sm text-gray-700 font-mono">
                     Status: {status}
                 </div>
