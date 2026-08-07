@@ -25,7 +25,6 @@ A full-stack, AI-powered document intelligence application that allows users to 
 ## ⚙️ Local Setup
 
 **1. Clone the repository**
-```bash
 git clone [https://github.com/Dennis-Chin/ai-doc-intelligence-chat.git](https://github.com/Dennis-Chin/ai-doc-intelligence-chat.git)
 cd ai-doc-intelligence-chat
 
@@ -54,3 +53,4 @@ npm run dev
 File Size: Maximum file upload size is currently limited to 4.5MB.
 
 Text Extraction: The parser extracts digital text only. It does not currently perform Optical Character Recognition (OCR) on scanned images or handwritten documents.
+```bash
