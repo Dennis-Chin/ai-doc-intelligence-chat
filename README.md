@@ -29,10 +29,10 @@ A full-stack, AI-powered document intelligence application that allows users to 
 git clone [https://github.com/Dennis-Chin/ai-doc-intelligence-chat.git](https://github.com/Dennis-Chin/ai-doc-intelligence-chat.git)
 cd ai-doc-intelligence-chat
 
-2. Install dependencies
+**2. Install dependencies**
 npm install
 
-3. Configure environment variables
+**3. Configure environment variables**
 Create a .env.local file in the root directory and add the following keys:
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 CLERK_SECRET_KEY=your_clerk_secret_key
@@ -42,12 +42,12 @@ DIRECT_URL=your_supabase_direct_url
 
 GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_api_key
 
-4. Initialize the database
+**4. Initialize the database**
 Generate the Prisma client and push the schema to your database:
 npx prisma generate
 npx prisma db push
 
-5. Start the development server
+**5. Start the development server**
 npm run dev
 
 ⚠️ Current Limitations
