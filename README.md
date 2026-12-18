@@ -3,7 +3,8 @@ Integration of Clerk for login and a RAG system to allow for an AI chat that can
 
 A full-stack, AI-powered document intelligence application that allows users to upload PDFs, extract text, and chat directly with their documents using Large Language Models and Vector Search.
 
-<img width="1843" height="910" alt="image" src="https://github.com/user-attachments/assets/58179fa9-687b-4c04-abc8-531449c43fe8" />
+<img width="1852" height="925" alt="image" src="https://github.com/user-attachments/assets/2d5a13d7-6802-4eb3-b607-3457374e85de" />
+
 Persistent memory chats shown on left side bar. RAG system only provides answers when information is present in the provided pdf.
 
 **MAX 4.5MB pdf file size**
